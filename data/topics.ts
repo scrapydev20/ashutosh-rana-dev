@@ -2,10 +2,10 @@
 // Add a topic with one line here. A post can also use a tag that isn't
 // listed: it still gets a /topics/<tag> page, labelled from the tag.
 export const TOPICS: Record<string, string> = {
+  time: 'Time',
   rust: 'Rust',
   blockchain: 'Blockchain',
   ai: 'AI',
-  time: 'Time',
 }
 
 /** "Machine Learning" -> "machine-learning" */

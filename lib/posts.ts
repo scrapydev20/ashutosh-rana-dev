@@ -16,6 +16,8 @@ export interface Post {
   /** Meta description; falls back to the excerpt. */
   description: string
   excerpt: string
+  /** Estimated minutes to read, at 220 words a minute. */
+  readingTime: number
   html: string
 }
 
@@ -44,7 +46,8 @@ const marked = new Marked({
           ? hljs.highlight(text, { language }).value
           : escapeHtml(text)
       const cls = language ? ` class="hljs language-${escapeHtml(language)}"` : ' class="hljs"'
-      return `<pre><code${cls}>${body}</code></pre>\n`
+      const header = language ? `<div class="code-header">${escapeHtml(language)}</div>` : ''
+      return `<div class="code-card not-prose">${header}<pre><code${cls}>${body}</code></pre></div>\n`
     },
     image({ href, title, text }) {
       const t = title ? ` title="${escapeHtml(title)}"` : ''
@@ -70,6 +73,7 @@ function readPost(fileName: string): Post {
     topics: Array.from(new Set(topics)),
     description: data.description || data.excerpt || '',
     excerpt: data.excerpt || '',
+    readingTime: Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 220)),
     html: marked.parse(content) as string,
   }
 }

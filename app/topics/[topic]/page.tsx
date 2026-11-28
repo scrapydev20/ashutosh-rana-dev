@@ -19,11 +19,11 @@ export function generateMetadata({ params }: { params: { topic: string } }): Met
 export default function TopicPage({ params }: { params: { topic: string } }) {
   return (
     <>
-      <h1 className="pb-6 pt-6 text-3xl font-bold tracking-tight">{topicLabel(params.topic)}</h1>
-      <nav aria-label="Topics" className="border-y border-trail py-4">
+      <h1 className="mb-6 text-[1.45rem] font-medium tracking-tight">{topicLabel(params.topic)}</h1>
+      <nav aria-label="Topics" className="mb-8">
         <TopicLinks topics={getAllTopics()} current={params.topic} />
       </nav>
-      <section className="pt-10">
+      <section>
         <PostList posts={getPostsByTopic(params.topic)} />
       </section>
     </>

@@ -18,6 +18,13 @@ export function formatDate(iso: string) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone })
 }
 
+/** "2026-11-23T21:44:00-05:00" -> "Nov 2026" */
+export function formatMonth(iso: string) {
+  const { d, timeZone } = parse(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone })
+}
+
 /** "2026-11-23T21:44:00-05:00" -> "November 23, 2026 · 9:44 PM EST" (date only if no time given). */
 export function formatDateTime(iso: string) {
   const { d, timeZone } = parse(iso)

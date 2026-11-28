@@ -1,45 +1,25 @@
 import type { Metadata } from 'next'
-import ExternalLink from '@/components/ExternalLink'
+import Link from 'next/link'
 import { profile } from '@/data/siteData'
-import { projects } from '@/data/projects'
 
 export const metadata: Metadata = { title: 'About' }
 
 export default function About() {
   return (
     <>
-      <h1 className="pb-6 pt-6 text-3xl font-bold tracking-tight">About</h1>
+      <h1 className="mb-6 text-[1.45rem] font-medium tracking-tight">About</h1>
 
-      <section className="space-y-4 border-t border-trail pt-8 text-lg leading-relaxed">
+      <section className="space-y-5 text-fg/90">
         {profile.intro.map((line) => (
           <p key={line}>{line}</p>
         ))}
       </section>
 
-      <section aria-labelledby="projects" className="mt-12 border-t border-trail pt-8">
-        <h2 id="projects" className="mb-6 text-xl font-semibold">
-          Projects
-        </h2>
-        <ul className="space-y-8">
-          {projects.map((project) => (
-            <li key={project.id}>
-              <h3 className="font-semibold">
-                {project.href ? (
-                  <ExternalLink href={project.href} className="text-link underline-offset-4 hover:underline">
-                    {project.name}
-                  </ExternalLink>
-                ) : (
-                  project.name
-                )}
-                {project.status && (
-                  <span className="ml-2 text-sm font-normal text-muted">{project.status}</span>
-                )}
-              </h3>
-              <p className="mt-1 leading-relaxed text-muted">{project.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <p className="mt-10 border-t border-border pt-7 font-mono text-[0.84rem]">
+        <Link href="/projects" className="text-link transition-colors hover:text-accent">
+          See what I&apos;m building →
+        </Link>
+      </p>
     </>
   )
 }

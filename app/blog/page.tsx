@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: 'All posts' }
 export default function BlogIndex() {
   return (
     <>
-      <h1 className="pb-6 pt-6 text-3xl font-bold tracking-tight">All posts</h1>
-      <nav aria-label="Topics" className="border-y border-trail py-4">
+      <h1 className="mb-6 text-[1.45rem] font-medium tracking-tight">All posts</h1>
+      <nav aria-label="Topics" className="mb-8">
         <TopicLinks topics={getAllTopics()} />
       </nav>
-      <section className="pt-10">
+      <section>
         <PostList posts={getAllPosts()} />
       </section>
     </>

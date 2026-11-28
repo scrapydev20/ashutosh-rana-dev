@@ -2,85 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette taken from the night-road images. Every text color passes WCAG AA
-   (4.5:1) on bg, surface and code-bg in both modes. Values are RGB channels. */
+/* Two palettes: daylight on :root, Midnight Editorial on html.dark.
+   Values are RGB channels so Tailwind classes can add alpha, e.g. bg-link/10.
+   Text colors pass WCAG AA (4.5:1) on bg and surface in both. */
 @layer base {
   :root {
     color-scheme: light;
-    --bg: 248 249 251;        /* #f8f9fb */
-    --surface: 238 241 246;   /* #eef1f6 */
-    --border: 211 218 229;    /* #d3dae5 */
-    --fg: 15 26 43;           /* #0f1a2b */
-    --muted: 75 85 103;       /* #4b5567 */
-    --accent: 179 33 63;      /* #b3213f crimson */
-    --link: 15 106 112;       /* #0f6a70 teal */
-    --code-bg: 238 241 246;   /* #eef1f6 */
-    --code-fg: 27 36 54;      /* #1b2436 */
-
-    --hl-keyword: #b3213f;
-    --hl-string: #0f6a70;
-    --hl-number: #8a5300;
-    --hl-comment: #4b5567;
-    --hl-title: #3049b8;
-    --hl-type: #8a2a55;
-
-    --trail-alpha: 0.45;
-    --glow-alpha: 0.1;
+    --bg: 248 249 251;        /* #F8F9FB */
+    --surface: 238 241 246;   /* #EEF1F6 */
+    --border: 226 232 240;    /* #E2E8F0 */
+    --fg: 15 23 42;           /* #0F172A */
+    --muted: 71 85 105;       /* #475569 */
+    --accent: 225 29 72;      /* #E11D48 crimson */
+    --link: 15 118 110;       /* #0F766E teal */
+    --amber: 180 83 9;        /* #B45309 */
+    --code-bg: 238 241 246;
+    --code-fg: 15 23 42;
   }
 
   html.dark {
     color-scheme: dark;
-    --bg: 11 15 29;           /* #0b0f1d */
-    --surface: 18 26 44;      /* #121a2c */
-    --border: 34 52 74;       /* #22344a */
-    --fg: 230 232 239;        /* #e6e8ef */
-    --muted: 154 166 184;     /* #9aa6b8 */
-    --accent: 240 86 110;     /* #f0566e */
-    --link: 79 193 198;       /* #4fc1c6 */
-    --code-bg: 15 22 38;      /* #0f1626 */
-    --code-fg: 219 226 236;   /* #dbe2ec */
-
-    --hl-keyword: #f0566e;
-    --hl-string: #4fc1c6;
-    --hl-number: #e0b872;
-    --hl-comment: #8b97aa;
-    --hl-title: #a5b8ff;
-    --hl-type: #e6a0b8;
-
-    --trail-alpha: 0.6;
-    --glow-alpha: 0.22;
+    --bg: 9 12 18;            /* #090C12 deep space */
+    --surface: 17 23 34;      /* #111722 pine shadow */
+    --border: 30 41 59;       /* #1E293B horizon mist */
+    --fg: 230 237 243;        /* #E6EDF3 starlight */
+    --muted: 139 148 158;     /* #8B949E distant dust */
+    --accent: 244 63 94;      /* #F43F5E trail crimson */
+    --link: 45 212 191;       /* #2DD4BF nebula teal */
+    --amber: 245 158 11;      /* #F59E0B horizon amber */
+    --code-bg: 17 23 34;
+    --code-fg: 230 237 243;
   }
 
   html {
     @apply bg-bg;
+    scroll-behavior: smooth;
   }
 
-  /* Starfield, dark mode only: sparse static dots tiled at prime-ish sizes so
-     the repeat isn't obvious. The reading column covers it (see .column), so
-     stars only show in the side margins, never behind text. */
-  html.dark {
-    background-image:
-      radial-gradient(1.5px 1.5px at 37px 61px, rgb(230 232 239 / 0.7), transparent 70%),
-      radial-gradient(1px 1px at 141px 23px, rgb(230 232 239 / 0.5), transparent 70%),
-      radial-gradient(1px 1px at 211px 173px, rgb(79 193 198 / 0.6), transparent 70%),
-      radial-gradient(1px 1px at 89px 211px, rgb(230 232 239 / 0.4), transparent 70%),
-      radial-gradient(1.5px 1.5px at 269px 97px, rgb(240 86 110 / 0.55), transparent 70%),
-      radial-gradient(1px 1px at 313px 331px, rgb(230 232 239 / 0.45), transparent 70%),
-      radial-gradient(1px 1px at 59px 389px, rgb(79 193 198 / 0.45), transparent 70%),
-      radial-gradient(2px 2px at 401px 263px, rgb(230 232 239 / 0.6), transparent 70%);
-    background-size: 241px 241px, 307px 307px, 263px 263px, 211px 211px, 433px 433px,
-      379px 379px, 457px 457px, 521px 521px;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    @apply font-sans text-fg antialiased;
-    line-height: 1.7;
-    /* The homepage glow is wider than the column; clip it without making
-       the page scroll sideways. */
+    @apply bg-bg font-sans text-fg antialiased;
+    font-size: 17px;
+    line-height: 1.75;
     overflow-x: clip;
   }
 
-  /* Monospace is reserved for code. */
   code,
   kbd,
   samp,
@@ -89,7 +60,7 @@
   }
 
   pre {
-    @apply overflow-x-auto text-sm;
+    @apply overflow-x-auto;
   }
 
   img,
@@ -106,49 +77,163 @@
   }
 
   ::selection {
-    background: rgb(var(--link) / 0.25);
+    background: rgb(var(--accent) / 0.28);
+    color: rgb(var(--fg));
   }
 }
 
 @layer components {
-  /* Reading column: a solid background with a feathered edge, so the
-     starfield fades out before it reaches the text. */
-  .column {
-    background-color: rgb(var(--bg));
-    box-shadow: 0 0 48px 32px rgb(var(--bg));
+  /* Fixed 2px light trail across the top of every page. */
+  .signature-bar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 50;
+    background: linear-gradient(90deg, rgb(var(--link)) 0%, rgb(var(--accent)) 100%);
+    box-shadow: 0 0 12px rgb(var(--link) / 0.35);
   }
 
-  /* Light-trail divider: crimson fading in from the left, teal from the right,
-     transparent in the middle (a direct crimson-to-teal blend turns grey).
-     Use with border-t / border-b / border-y. */
-  .border-trail {
-    border-image: linear-gradient(
-        90deg,
-        transparent,
-        rgb(var(--accent) / var(--trail-alpha)) 18%,
-        transparent 50%,
-        rgb(var(--link) / var(--trail-alpha)) 82%,
-        transparent
-      )
-      1;
+  /* Horizon banner: canvas plus a mask that melts it into the background. */
+  .horizon-banner {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
   }
-
-  /* Nebula glow behind the homepage title. */
-  .nebula {
+  .horizon-banner canvas {
+    display: block;
+    width: 100%;
+    height: 200px;
+  }
+  .horizon-banner::after {
+    content: '';
     position: absolute;
-    left: 50%;
-    /* Ends around the topic row, so post titles sit on the plain background. */
-    top: -30px;
-    width: 900px;
-    height: 230px;
-    transform: translateX(-50%);
+    inset: 0;
     pointer-events: none;
-    background:
-      radial-gradient(closest-side at 38% 50%, rgb(var(--accent) / var(--glow-alpha)), transparent),
-      radial-gradient(closest-side at 64% 58%, rgb(var(--link) / var(--glow-alpha)), transparent);
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--bg) / 0.08) 0%,
+      rgb(var(--bg) / 0.25) 45%,
+      rgb(var(--bg) / 0.82) 78%,
+      rgb(var(--bg)) 100%
+    );
   }
 
-  /* Skip link: hidden until focused with the keyboard. */
+  /* Crimson glow dot after the site name. */
+  .brand-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 8px;
+    border-radius: 9999px;
+    vertical-align: middle;
+    background-color: rgb(var(--accent));
+    box-shadow: 0 0 8px rgb(var(--accent) / 0.75), 0 0 16px rgb(var(--accent) / 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .brand-link:hover .brand-dot {
+    transform: scale(1.25);
+    box-shadow: 0 0 10px rgb(var(--accent) / 0.95), 0 0 20px rgb(var(--accent) / 0.5);
+  }
+
+  .nav-link {
+    position: relative;
+    color: rgb(var(--muted));
+    transition: color 0.2s ease;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    color: rgb(var(--fg));
+  }
+  .nav-link[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    opacity: 0.85;
+    background: linear-gradient(90deg, rgb(var(--link)), rgb(var(--accent)));
+  }
+
+  /* Topic filter pills. */
+  .filter-pill {
+    @apply inline-block rounded-full border border-border font-mono text-muted;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    padding: 0.3rem 0.8rem;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .filter-pill:hover {
+    color: rgb(var(--fg));
+    border-color: rgb(var(--muted) / 0.5);
+  }
+  .filter-pill[aria-current='page'] {
+    color: rgb(var(--link));
+    border-color: rgb(var(--link));
+    background-color: rgb(var(--link) / 0.1);
+  }
+
+  /* Post and project rows: crimson edge slides in on hover. */
+  .row {
+    border-bottom: 1px solid rgb(var(--border));
+    border-left: 2px solid transparent;
+    transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-left-color 0.22s ease;
+  }
+  .row:first-child {
+    border-top: 1px solid rgb(var(--border));
+  }
+  .row:hover,
+  .row:focus-within {
+    border-left-color: rgb(var(--accent));
+    padding-left: 14px;
+  }
+  .row-title {
+    color: rgb(var(--fg));
+    transition: color 0.2s ease;
+  }
+  .row:hover .row-title,
+  .row:focus-within .row-title {
+    color: rgb(var(--link));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row,
+    .brand-dot {
+      transition: none;
+    }
+  }
+
+  /* Code block with a header strip (rendered by lib/posts.ts). */
+  .code-card {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.75rem 0;
+  }
+  .code-card pre {
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: rgb(var(--code-fg));
+  }
+  .code-header {
+    @apply font-mono text-muted;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgb(var(--border));
+    font-size: 0.75rem;
+  }
+
+  .view-fade {
+    animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .view-fade {
+      animation: none;
+    }
+  }
+
   .skip-link {
     @apply sr-only;
   }
@@ -157,39 +242,48 @@
   }
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Syntax highlighting (highlight.js classes, rendered at build time). */
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-built_in,
 .hljs-meta .hljs-keyword {
-  color: var(--hl-keyword);
+  color: rgb(var(--link));
 }
 .hljs-string,
 .hljs-regexp,
 .hljs-char,
-.hljs-symbol,
-.hljs-attr {
-  color: var(--hl-string);
-}
 .hljs-number,
 .hljs-literal {
-  color: var(--hl-number);
+  color: rgb(var(--amber));
+}
+.hljs-symbol,
+.hljs-attr,
+.hljs-type,
+.hljs-title.class_,
+.hljs-meta {
+  color: rgb(var(--accent));
 }
 .hljs-comment,
-.hljs-quote,
-.hljs-meta {
-  color: var(--hl-comment);
+.hljs-quote {
+  color: rgb(var(--muted));
   font-style: italic;
 }
 .hljs-title,
 .hljs-title.function_,
 .hljs-section {
-  color: var(--hl-title);
-}
-.hljs-type,
-.hljs-title.class_,
-.hljs-params {
-  color: var(--hl-type);
+  color: rgb(var(--fg));
+  font-weight: 500;
 }
 .hljs-emphasis {
   font-style: italic;

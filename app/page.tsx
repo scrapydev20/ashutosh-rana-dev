@@ -6,18 +6,16 @@ import { profile } from '@/data/siteData'
 export default function Home() {
   return (
     <>
-      <div className="relative">
-        <div aria-hidden="true" className="nebula" />
-        <h1 className="relative pb-8 pt-6 text-center text-3xl font-bold tracking-tight sm:text-4xl">
-          {profile.fullName}
-        </h1>
-      </div>
+      {/* The header already shows the name; keep a heading for screen readers. */}
+      <h1 className="sr-only">{profile.fullName}</h1>
 
-      <nav aria-label="Topics" className="relative border-y border-trail py-4">
-        <TopicLinks topics={getAllTopics()} className="justify-center" />
+      <p className="mb-9 max-w-[62ch] text-[1.02rem] leading-[1.75] text-muted">{profile.tagline}</p>
+
+      <nav aria-label="Topics" className="mb-8">
+        <TopicLinks topics={getAllTopics()} />
       </nav>
 
-      <section aria-label="All posts" className="pt-10">
+      <section aria-label="All posts">
         <PostList posts={getAllPosts()} />
       </section>
     </>

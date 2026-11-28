@@ -1,24 +1,22 @@
 import Link from 'next/link'
 import { topicLabel } from '@/data/topics'
 
-/** Row of topic links. `current` marks the topic page being viewed. */
-export default function TopicLinks({
-  topics,
-  current,
-  className = '',
-}: {
-  topics: string[]
-  current?: string
-  className?: string
-}) {
+/** Row of topic filter pills. `current` is the topic being viewed; with no
+ *  `current`, the leading "All" pill is marked active. */
+export default function TopicLinks({ topics, current }: { topics: string[]; current?: string }) {
   return (
-    <ul className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
+    <ul className="flex flex-wrap items-center gap-2">
+      <li>
+        <Link href="/" className="filter-pill" aria-current={current ? undefined : 'page'}>
+          All
+        </Link>
+      </li>
       {topics.map((t) => (
         <li key={t}>
           <Link
             href={`/topics/${t}`}
+            className="filter-pill"
             aria-current={t === current ? 'page' : undefined}
-            className="text-link underline-offset-4 hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline"
           >
             {topicLabel(t)}
           </Link>
