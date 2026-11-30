@@ -1,6 +1,25 @@
 {
   "redirects": [
     { "source": "/log", "destination": "/", "permanent": true },
-    { "source": "/log/:slug*", "destination": "/", "permanent": true }
+    { "source": "/log/:slug*", "destination": "/", "permanent": true },
+    {
+      "source": "/scratee",
+      "has": [{ "type": "host", "value": "www.scrapydev20.com" }],
+      "destination": "https://scratee.scrapydev20.com/",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!_next/).+)",
+      "has": [{ "type": "host", "value": "scratee.scrapydev20.com" }],
+      "destination": "https://www.scrapydev20.com/:path",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "scratee.scrapydev20.com" }],
+      "destination": "/scratee"
+    }
   ]
 }

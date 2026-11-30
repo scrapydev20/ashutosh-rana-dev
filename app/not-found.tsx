@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SiteChrome from '@/components/SiteChrome'
 
 // Night: a road of red light trails running into a crimson and teal spiral
 // galaxy. Day: the same scene with its lightness flipped, so it reads as a
@@ -7,7 +8,9 @@ const base = process.env.BASE_PATH || ''
 const alt = 'A road lined with pine trees and streaks of light, running toward a vast spiral galaxy'
 
 export default function NotFound() {
+  // Outside the (site) route group, so it adds the blog chrome itself.
   return (
+    <SiteChrome>
     <div className="text-center">
       {/* Lazy-loading means the hidden version is never downloaded. */}
       <img
@@ -55,5 +58,6 @@ export default function NotFound() {
         </li>
       </ul>
     </div>
+    </SiteChrome>
   )
 }

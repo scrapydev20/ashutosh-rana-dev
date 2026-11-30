@@ -21,6 +21,18 @@ const config: Config = {
         amber: token('amber'),
         'code-bg': token('code-bg'),
         'code-fg': token('code-fg'),
+        // SCRATEE landing page (app/scratee): fixed dark palette, separate
+        // from the blog's light/dark tokens.
+        scratee: {
+          obsidian: '#09090b',
+          charcoal: '#111318',
+          lift: '#161922',
+          border: '#23262f',
+          ink: '#f4f4f5',
+          muted: '#a1a1aa',
+          amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+          emerald: '#10b981',
+        },
       },
       maxWidth: {
         column: '700px',
