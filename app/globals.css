@@ -240,6 +240,44 @@
   .skip-link:focus {
     @apply not-sr-only fixed left-4 top-4 z-50 rounded bg-surface px-3 py-2 text-fg;
   }
+
+  /* ---- SCRATEE landing page (app/scratee) ---- */
+  .scratee-hero-glow {
+    background: radial-gradient(60% 50% at 50% 0%, rgb(245 158 11 / 0.08) 0%, rgb(9 9 11 / 0) 100%);
+  }
+  .scratee-term {
+    @apply rounded font-mono text-xs sm:text-[13px];
+    background-color: rgb(245 158 11 / 0.14);
+    color: #f4f4f5;
+    border-bottom: 1px solid rgb(245 158 11 / 0.55);
+    padding: 1px 4px;
+  }
+  .scratee-pulse {
+    animation: scrateePulse 2.4s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scratee-pulse {
+      animation: none;
+    }
+  }
+  /* Spam trap: off-screen, so people never fill it in but bots do. */
+  .scratee-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+@keyframes scrateePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
 }
 
 @keyframes fadeUp {
