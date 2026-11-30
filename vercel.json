@@ -9,17 +9,17 @@
       "permanent": false
     },
     {
-      "source": "/:path((?!_next/).+)",
+      "source": "/:path((?!_next/|scratee$).+)",
       "has": [{ "type": "host", "value": "scratee.scrapydev20.com" }],
       "destination": "https://www.scrapydev20.com/:path",
       "permanent": false
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [{ "type": "host", "value": "scratee.scrapydev20.com" }],
-      "destination": "/scratee"
+      "dest": "/scratee"
     }
   ]
 }
