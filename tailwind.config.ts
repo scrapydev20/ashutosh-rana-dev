@@ -25,9 +25,9 @@ const config: Config = {
         // from the blog's light/dark tokens.
         scratee: {
           obsidian: '#09090b',
-          charcoal: '#111318',
-          lift: '#161922',
-          border: '#23262f',
+          charcoal: '#0f1115',
+          lift: '#16181d',
+          border: '#27272a',
           ink: '#f4f4f5',
           muted: '#a1a1aa',
           amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
