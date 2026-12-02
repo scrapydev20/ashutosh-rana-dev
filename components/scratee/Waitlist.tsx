@@ -22,7 +22,7 @@ const primary =
 /** Thrown with Formspree's own message when it rejects a submission. */
 class SubmitError extends Error {}
 
-// Formspree's AJAX API: POST the form data with `Accept: application/json`.
+// Formspree AJAX submission: POST the form data with `Accept: application/json`.
 // On failure it replies { errors: [{ field?, message, code? }] }.
 async function send(form: HTMLFormElement) {
   if (simulate) return
@@ -150,15 +150,15 @@ export default function Waitlist() {
         <div>
           <div className="flex items-center justify-between gap-2">
             <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold tracking-tight focus:outline-none sm:text-2xl">
-              Request early access
+              Join early access
             </h2>
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-scratee-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-scratee-emerald" aria-hidden="true" />
-              <span>Early Access Waitlist</span>
+              <span>Early development</span>
             </span>
           </div>
           <p className="mt-1.5 text-sm text-scratee-muted">
-            Leave your email to get notified when SCRATEE opens for early testing.
+            SCRATEE is in early development. Leave your email and you will hear when early access opens.
           </p>
 
           <form onSubmit={submitEmail} noValidate className="mt-6 space-y-4">
@@ -187,7 +187,7 @@ export default function Waitlist() {
                 className="mt-1 h-4 w-4 accent-scratee-amber-500"
               />
               <span className="text-xs leading-snug text-scratee-muted sm:text-sm">
-                Send me SCRATEE early access updates. Unsubscribe anytime. <span className="text-scratee-amber-500">*</span>
+                Email me SCRATEE updates. I can unsubscribe anytime. <span className="text-scratee-amber-500">*</span>
               </span>
             </label>
 
@@ -196,7 +196,7 @@ export default function Waitlist() {
 
             <div className="pt-1">
               <button type="submit" disabled={busy} className={`${primary} w-full px-6 py-3 sm:w-auto`}>
-                {busy ? 'Joining...' : 'Join the Waitlist'}
+                {busy ? 'Joining...' : 'Join early access'}
               </button>
             </div>
             <p role="status" aria-live="polite" className="min-h-[1.25rem] font-mono text-xs text-scratee-amber-400">
@@ -227,43 +227,35 @@ export default function Waitlist() {
 
             {select('pmf-role', 'role', 'Your role', 'Select a role (optional)', [
               'AI / Search Engineer',
-              'Backend / Platform Engineer',
-              'Security / Compliance',
+              'Security / Incident Response',
               'Technical Writer',
-              'Founder / Indie Builder',
+              'Protocol / Systems Engineer',
               'Other',
             ])}
 
             <div>
               <label htmlFor="pmf-today" className={label}>
-                How do you pull exact terms or tags out of documents today?
+                How do you pull exact terms out of docs today?
               </label>
               <textarea
                 id="pmf-today"
                 name="current_approach"
                 rows={2}
-                placeholder="e.g., manual tagging, custom scripts, prompting an LLM..."
+                placeholder="For example: by hand, with a script, or by asking an AI chat"
                 className={`${input} resize-y p-3`}
               />
             </div>
 
-            {select('pmf-frequency', 'frequency_30d', 'How often did this come up in the last 30 days?', 'Choose one (optional)', [
+            {select('pmf-frequency', 'frequency_30d', 'How often did you need to do this last month?', 'Choose one (optional)', [
               'Never',
               '1-3 times',
               'Weekly',
               'Daily',
             ])}
-            {select('pmf-pain', 'biggest_frustration', 'What is the biggest frustration with your current approach?', 'Choose one (optional)', [
-              'LLM costs or latency',
-              'Inconsistent or hallucinated output',
-              'Privacy or compliance restrictions',
-              'Too manual or brittle',
-              'Other',
-            ])}
-            {select('pmf-delivery', 'delivery_preference', 'How would you want to use SCRATEE?', 'Choose one (optional)', [
-              'Hosted API',
-              'Local tool / self-hosted',
+            {select('pmf-delivery', 'delivery_preference', 'How would you want to use it?', 'Choose one (optional)', [
               'Web app',
+              'Local tool',
+              'Automated pipeline',
               'Not sure yet',
             ])}
 

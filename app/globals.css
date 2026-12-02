@@ -245,13 +245,6 @@
   .scratee-hero-glow {
     background: radial-gradient(60% 50% at 50% 0%, rgb(245 158 11 / 0.08) 0%, rgb(9 9 11 / 0) 100%);
   }
-  .scratee-term {
-    @apply rounded font-mono text-xs sm:text-[13px];
-    background-color: rgb(245 158 11 / 0.14);
-    color: #f4f4f5;
-    border-bottom: 1px solid rgb(245 158 11 / 0.55);
-    padding: 1px 4px;
-  }
   .scratee-pulse {
     animation: scrateePulse 2.4s ease-in-out infinite;
   }
