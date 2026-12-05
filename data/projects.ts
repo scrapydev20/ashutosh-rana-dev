@@ -26,10 +26,11 @@ export const projects: Project[] = [
   },
   {
     id: 'tee',
-    name: 'Term Extraction Engine',
+    name: 'Scrappy Composable Rust Automatic Term Extraction Engine (SCRATEE) ',
     description:
-      'A Rust-native document intelligence tool: extract key terms and build a knowledge graph with no third-party APIs. Built for Web3 security auditors.',
+      'SCRATEE is a deterministic terminology extraction engine built in Rust (tee-core and tee-cli). It scans dense technical documentation to pull out exact identifiers, security IDs, symbols, and acronyms with UTF-8 byte offsets, repeatable scoring, and zero LLM overhead.',
     status: 'In progress',
-    tags: ['Rust', 'Knowledge Graph', 'Web3 Security'],
+    href: 'https://scratee.scrapydev20.com/',
+    tags: ['Rust', 'CLI', 'Text Extraction', 'RAG Tooling'],
   },
 ]
