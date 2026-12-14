@@ -4,8 +4,8 @@
 export const TOPICS: Record<string, string> = {
   time: 'Time',
   rust: 'Rust',
-  blockchain: 'Blockchain',
-  ai: 'AI',
+  // blockchain: 'Blockchain',
+  // ai: 'AI',
 }
 
 /** "Machine Learning" -> "machine-learning" */
