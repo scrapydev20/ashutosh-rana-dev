@@ -2,7 +2,7 @@ export interface Project {
   id: string
   name: string
   description: string
-  /** Short status, e.g. "Live" or "In progress". */
+  /** Short status, e.g. "Live" or "In progress". yes */
   status?: string
   /** Omit for private/unreleased work. */
   href?: string
