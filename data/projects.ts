@@ -31,6 +31,6 @@ export const projects: Project[] = [
       'SCRATEE is a deterministic terminology extraction engine built in Rust (tee-core and tee-cli). It scans dense technical documentation to pull out exact identifiers, security IDs, symbols, and acronyms with UTF-8 byte offsets, repeatable scoring, and zero LLM overhead.',
     status: 'In progress',
     href: 'https://scratee.scrapydev20.com/',
-    tags: ['Rust', 'CLI', 'Text Extraction', 'RAG Tooling'],
+    tags: ['Rust', 'CLI', 'Text Extraction', 'RAG Tooling',"API"],
   },
 ]
