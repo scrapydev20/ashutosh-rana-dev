@@ -28,12 +28,15 @@ app/
   page.tsx                Homepage: title, topic row, all posts
   blog/page.tsx           All posts
   blog/[slug]/page.tsx    Post page
+  essays/page.tsx         All essays
+  essays/[slug]/page.tsx  Essay page
   topics/[topic]/page.tsx Topic page
   about/page.tsx          Intro and projects
   not-found.tsx           404
   globals.css             Palette (light/dark), base styles, syntax colors
 components/               ThemeToggle, PostList, TopicLinks, HomeLink
 content/posts/            Markdown posts
+content/essays/           Markdown essays
 data/
   topics.ts               Topic list
   siteData.ts             Profile and social links
@@ -60,6 +63,14 @@ Post body in markdown. Fenced code blocks with a language
 
 The URL is `/blog/<filename>`, or `/blog/<slug>` if a `slug` field is set.
 Quote the date so its timezone offset is kept.
+
+## Writing an Essay
+
+Essays are the longer, more finished pieces. Add a markdown file to
+`content/essays/` with the same front matter as a post. It is listed at `/essays`,
+served at `/essays/<filename>` (or `/essays/<slug>`), and does not appear in the
+homepage blog list. Its topics, if any, show it on the matching topic pages
+alongside posts.
 
 ## Topics
 
