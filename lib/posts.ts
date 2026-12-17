@@ -5,8 +5,14 @@ import { Marked } from 'marked'
 import hljs from 'highlight.js'
 import { TOPICS, topicSlug } from '@/data/topics'
 
+/** "blog" lives at /blog/<slug>, "essay" at /essays/<slug>. */
+export type PostKind = 'blog' | 'essay'
+
 export interface Post {
+  kind: PostKind
   slug: string
+  /** Site path, e.g. "/blog/what-is-time" or "/essays/on-craft". */
+  href: string
   title: string
   /** ISO 8601, with time and offset when given, e.g. "2026-11-23T21:44:00-05:00". */
   date: string
@@ -21,7 +27,11 @@ export interface Post {
   html: string
 }
 
-const postsDirectory = path.join(process.cwd(), 'content/posts')
+const directories: Record<PostKind, string> = {
+  blog: path.join(process.cwd(), 'content/posts'),
+  essay: path.join(process.cwd(), 'content/essays'),
+}
+const routes: Record<PostKind, string> = { blog: '/blog', essay: '/essays' }
 const basePath = process.env.BASE_PATH || ''
 
 const escapeHtml = (s: string) =>
@@ -56,15 +66,19 @@ const marked = new Marked({
   },
 })
 
-function readPost(fileName: string): Post {
-  const { data, content } = matter(fs.readFileSync(path.join(postsDirectory, fileName), 'utf8'))
+function readPost(kind: PostKind, fileName: string): Post {
+  const { data, content } = matter(fs.readFileSync(path.join(directories[kind], fileName), 'utf8'))
   const rawTopics: unknown = data.topics ?? data.tags ?? []
   const topics = (Array.isArray(rawTopics) ? rawTopics : [rawTopics])
     .map((t) => topicSlug(String(t)))
     .filter(Boolean)
 
+  const slug: string = data.slug || fileName.replace(/\.md$/, '')
+
   return {
-    slug: data.slug || fileName.replace(/\.md$/, ''),
+    kind,
+    slug,
+    href: `${routes[kind]}/${slug}`,
     title: data.title || '',
     // Quote dates in front matter to keep the original offset; unquoted
     // YAML timestamps arrive as Date objects and are normalized to UTC.
@@ -78,28 +92,50 @@ function readPost(fileName: string): Post {
   }
 }
 
-let cache: Post[] | null = null
+const cache: Partial<Record<PostKind, Post[]>> = {}
 
-/** All posts, newest first. Cached per build (dev re-reads on each request). */
+/** Every file in one collection, newest first. Cached per build (dev re-reads
+ *  on each request). */
+function getCollection(kind: PostKind): Post[] {
+  const cached = cache[kind]
+  if (cached && process.env.NODE_ENV === 'production') return cached
+  const dir = directories[kind]
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : []
+  const posts = files
+    .map((f) => readPost(kind, f))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  cache[kind] = posts
+  return posts
+}
+
+/** All blog posts, newest first. */
 export function getAllPosts(): Post[] {
-  if (cache && process.env.NODE_ENV === 'production') return cache
-  const files = fs.existsSync(postsDirectory)
-    ? fs.readdirSync(postsDirectory).filter((f) => f.endsWith('.md'))
-    : []
-  cache = files.map(readPost).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-  return cache
+  return getCollection('blog')
 }
 
 export function getPostBySlug(slug: string): Post | null {
   return getAllPosts().find((post) => post.slug === slug) ?? null
 }
 
-export function getPostsByTopic(topic: string): Post[] {
-  return getAllPosts().filter((post) => post.topics.includes(topic))
+/** All essays, newest first. */
+export function getAllEssays(): Post[] {
+  return getCollection('essay')
 }
 
-/** Configured topics first (in config order), then any extra tags used by posts. */
+export function getEssayBySlug(slug: string): Post | null {
+  return getAllEssays().find((essay) => essay.slug === slug) ?? null
+}
+
+/** Blog posts and essays with this topic, newest first. */
+export function getPostsByTopic(topic: string): Post[] {
+  return [...getAllPosts(), ...getAllEssays()]
+    .filter((post) => post.topics.includes(topic))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+}
+
+/** Configured topics first (in config order), then any extra tags used by
+ *  posts or essays. */
 export function getAllTopics(): string[] {
-  const used = getAllPosts().flatMap((p) => p.topics)
+  const used = [...getAllPosts(), ...getAllEssays()].flatMap((p) => p.topics)
   return Array.from(new Set([...Object.keys(TOPICS), ...used]))
 }

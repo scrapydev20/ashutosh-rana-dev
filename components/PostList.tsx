@@ -3,9 +3,15 @@ import type { Post } from '@/lib/posts'
 import { topicLabel } from '@/data/topics'
 import { formatDate, formatMonth } from '@/lib/utils'
 
-export default function PostList({ posts }: { posts: Post[] }) {
+export default function PostList({
+  posts,
+  empty = 'No posts here yet.',
+}: {
+  posts: Post[]
+  empty?: string
+}) {
   if (posts.length === 0) {
-    return <p className="text-muted">No posts here yet.</p>
+    return <p className="text-muted">{empty}</p>
   }
 
   return (
@@ -13,7 +19,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
       {posts.map((post) => (
         <li key={post.slug} className="row">
           <Link
-            href={`/blog/${post.slug}`}
+            href={post.href}
             className="flex flex-col justify-between gap-1.5 py-[1.05rem] sm:flex-row sm:items-baseline sm:gap-6"
           >
             <h2 className="row-title text-[1.03rem] font-normal leading-[1.45]">{post.title}</h2>
