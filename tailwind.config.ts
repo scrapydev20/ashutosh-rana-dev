@@ -35,7 +35,8 @@ const config: Config = {
         },
       },
       maxWidth: {
-        column: '700px',
+        // ~68 to 74ch reading measure once horizontal padding is applied.
+        column: '710px',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', ...defaultTheme.fontFamily.sans],
@@ -44,7 +45,7 @@ const config: Config = {
       typography: {
         site: {
           css: {
-            '--tw-prose-body': 'rgb(var(--fg) / 0.95)',
+            '--tw-prose-body': 'rgb(var(--fg) / 0.94)',
             '--tw-prose-headings': 'rgb(var(--fg))',
             '--tw-prose-lead': 'rgb(var(--muted))',
             '--tw-prose-links': 'rgb(var(--link))',
@@ -52,36 +53,54 @@ const config: Config = {
             '--tw-prose-counters': 'rgb(var(--muted))',
             '--tw-prose-bullets': 'rgb(var(--muted))',
             '--tw-prose-hr': 'rgb(var(--border))',
-            '--tw-prose-quotes': 'rgb(var(--fg) / 0.8)',
-            '--tw-prose-quote-borders': 'rgb(var(--link))',
+            '--tw-prose-quotes': 'rgb(var(--fg) / 0.85)',
+            '--tw-prose-quote-borders': 'rgb(var(--border))',
             '--tw-prose-captions': 'rgb(var(--muted))',
-            '--tw-prose-code': 'rgb(var(--link))',
+            '--tw-prose-code': 'rgb(var(--fg))',
             '--tw-prose-pre-code': 'rgb(var(--code-fg))',
             '--tw-prose-pre-bg': 'rgb(var(--code-bg))',
             '--tw-prose-th-borders': 'rgb(var(--border))',
             '--tw-prose-td-borders': 'rgb(var(--border))',
             maxWidth: 'none',
-            fontSize: '1.0625rem',
+            fontSize: '1.05rem',
             lineHeight: '1.75',
             p: { marginTop: '0', marginBottom: '1.25rem' },
-            'h2, h3, h4': { fontWeight: '500', letterSpacing: '-0.015em' },
-            // Link color alone is under 3:1 against body text, so in-text
-            // links stay underlined (WCAG 1.4.1).
+            h2: {
+              fontWeight: '600',
+              letterSpacing: '-0.018em',
+              marginTop: '2.25rem',
+              marginBottom: '0.85rem',
+              scrollMarginTop: '2rem',
+            },
+            h3: {
+              fontWeight: '600',
+              letterSpacing: '-0.012em',
+              marginTop: '1.75rem',
+              marginBottom: '0.65rem',
+              scrollMarginTop: '2rem',
+            },
+            h4: {
+              fontWeight: '600',
+              scrollMarginTop: '2rem',
+            },
+            // Keep in-text links underlined so they do not depend on color alone (WCAG 1.4.1).
             a: {
               fontWeight: '400',
               textDecoration: 'underline',
               textUnderlineOffset: '3px',
               textDecorationThickness: '1px',
-              transition: 'color 0.2s ease',
+              transition: 'color 0.16s ease',
             },
             'a:hover': { color: 'rgb(var(--accent))' },
             em: { color: 'rgb(var(--fg))' },
             blockquote: {
               backgroundColor: 'rgb(var(--surface))',
               borderLeftWidth: '2px',
-              borderRadius: '0 8px 8px 0',
-              padding: '1.15rem 1.4rem',
-              margin: '1.75rem 0',
+              borderLeftColor: 'rgb(var(--muted) / 0.5)',
+              borderRadius: '0 6px 6px 0',
+              padding: '1rem 1.35rem',
+              margin: '1.65rem 0',
+              fontStyle: 'normal',
               fontWeight: '400',
             },
             'blockquote p': { margin: '0' },
@@ -90,8 +109,8 @@ const config: Config = {
             ':not(pre) > code': {
               backgroundColor: 'rgb(var(--surface))',
               border: '1px solid rgb(var(--border))',
-              borderRadius: '5px',
-              padding: '0.12rem 0.38rem',
+              borderRadius: '4px',
+              padding: '0.1rem 0.36rem',
               fontSize: '0.85em',
               fontWeight: '400',
             },
@@ -100,9 +119,18 @@ const config: Config = {
             pre: {
               margin: '0',
               borderRadius: '0',
-              padding: '1.15rem 1.25rem',
-              fontSize: '0.84rem',
+              padding: '1.05rem 1.2rem',
+              fontSize: '0.85rem',
               lineHeight: '1.65',
+            },
+            table: {
+              fontSize: '0.92rem',
+              lineHeight: '1.55',
+            },
+            'thead th': {
+              fontWeight: '600',
+              borderBottomWidth: '1px',
+              borderBottomColor: 'rgb(var(--border))',
             },
             img: { borderRadius: '0.5rem', height: 'auto' },
           },

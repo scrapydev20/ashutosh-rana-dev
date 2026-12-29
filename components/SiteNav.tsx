@@ -3,26 +3,26 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-/** Primary nav. "Blogs" stays active on posts, topics and the post index. */
+/** Primary site navigation. */
 export default function SiteNav() {
   const path = usePathname()
-  const blogs = path === '/' || path.startsWith('/blog') || path.startsWith('/topics')
+  const writing = path === '/' || path.startsWith('/blog') || path.startsWith('/topics')
   const essays = path.startsWith('/essays')
   const projects = path.startsWith('/projects')
   const about = path.startsWith('/about')
 
   return (
-    <nav aria-label="Primary" className="flex items-center gap-6 font-mono text-[0.82rem]">
-      <Link href="/" className="nav-link py-1" aria-current={blogs ? 'page' : undefined}>
-        Blogs
+    <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.82rem]">
+      <Link href="/" className="nav-link" aria-current={writing ? 'page' : undefined}>
+        Writing
       </Link>
-      <Link href="/essays" className="nav-link py-1" aria-current={essays ? 'page' : undefined}>
+      <Link href="/essays" className="nav-link" aria-current={essays ? 'page' : undefined}>
         Essays
       </Link>
-      <Link href="/projects" className="nav-link py-1" aria-current={projects ? 'page' : undefined}>
+      <Link href="/projects" className="nav-link" aria-current={projects ? 'page' : undefined}>
         Projects
       </Link>
-      <Link href="/about" className="nav-link py-1" aria-current={about ? 'page' : undefined}>
+      <Link href="/about" className="nav-link" aria-current={about ? 'page' : undefined}>
         About
       </Link>
     </nav>

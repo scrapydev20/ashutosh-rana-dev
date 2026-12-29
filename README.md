@@ -1,15 +1,13 @@
-# Ashutosh Rana - Personal Site
+# Ashutosh Rana
 
-A minimal digital garden built with Next.js, TypeScript, and Tailwind CSS, designed for
-long-form reading.
+A reading-first technical writing hub and project archive built with Next.js, TypeScript, and Tailwind CSS.
 
-## Design
+## Design & Architecture
 
-- Light and dark themes (toggle in the header, follows the system setting by default).
-  Colors are CSS variables in `app/globals.css`, all WCAG AA.
-- Inter for all headings and body copy. Monospace only for inline code and `<pre>` blocks.
-- A single centered column (700px) holding a flat list of posts.
-- Post bodies use the `prose-site` typography theme in `tailwind.config.ts`.
+- Light and dark themes (toggle in the header, follows system preference by default) using WCAG AA+ RGB CSS tokens in `app/globals.css`.
+- Single centered editorial reading column (~68 to 74ch) with Inter for prose and JetBrains Mono for code blocks and metadata.
+- Build-time syntax highlighting via `highlight.js` with a lightweight client copy button, GFM footnotes, heading deep-link anchors, optional Table of Contents, and series navigation.
+- Built-in RSS feed (`/rss.xml`), `sitemap.xml`, `robots.txt`, `/llms.txt`, JSON-LD structured data, OpenGraph/Twitter preview cards, and clean `@media print` styling.
 
 ## Getting Started
 
@@ -22,68 +20,60 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Project Structure
 
-```
+```text
 app/
-  layout.tsx              Root layout: theme script, header + toggle, column, footer
-  page.tsx                Homepage: title, topic row, all posts
-  blog/page.tsx           All posts
-  blog/[slug]/page.tsx    Post page
-  essays/page.tsx         All essays
-  essays/[slug]/page.tsx  Essay page
-  topics/[topic]/page.tsx Topic page
-  about/page.tsx          Intro and projects
-  not-found.tsx           404
-  globals.css             Palette (light/dark), base styles, syntax colors
-components/               ThemeToggle, PostList, TopicLinks, HomeLink
-content/posts/            Markdown posts
-content/essays/           Markdown essays
+  layout.tsx              Root layout: fonts, theme script, metadata, icons, RSS autodiscovery
+  globals.css             Editorial light/dark tokens, prose/code/footnote styles, print CSS
+  not-found.tsx           Editorial 404 page
+  sitemap.ts              XML sitemap
+  robots.ts               Crawler rules
+  rss.xml/route.ts        Static RSS 2.0 feed
+  llms.txt/route.ts       Plain-text site index
+  (site)/
+    layout.tsx            SiteChrome + Person/WebSite JSON-LD
+    page.tsx              Homepage: intro, topic pills, unified writing list, projects
+    essays/               Essays index and essay pages
+    blog/                 Research notes index and note pages
+    topics/[topic]/       Topic archive pages
+    projects/             SCRATEE and ScrapyBytes index
+    about/                Engineering background and links
+  scratee/                Standalone SCRATEE landing page (scratee.scrapydev20.com)
+components/               SiteChrome, SiteNav, ThemeToggle, TopicLinks, PostList, PostArticle, CodeBlockCopy
+content/
+  essays/                 Long-form Markdown essays
+  posts/                  Technical research notes
 data/
-  topics.ts               Topic list
-  siteData.ts             Profile and social links
-  projects.ts             Project list
-lib/posts.ts              Markdown loading, highlighting (highlight.js), topics
-vercel.json               Redirects old /log URLs to the homepage
+  siteData.ts             Canonical URL, bio, and social profiles
+  projects.ts             SCRATEE and ScrapyBytes metadata
+  topics.ts               Core topic ordering (Rust, Time, Blockchain, AI)
+lib/
+  posts.ts                Markdown rendering, footnotes, anchors, TOC, syntax highlighting
+  utils.ts                Date formatting helpers
 ```
 
-## Writing a Post
+## Frontmatter Schema
 
-Add a markdown file to `content/posts/`:
+Add a Markdown file to `content/essays/` or `content/posts/`:
 
 ```markdown
 ---
-title: My first note
-date: "2026-11-21T09:30:00-05:00"
-excerpt: One sentence shown in lists and as the meta description.
+title: "Clock Drift in Distributed Consensus"
+date: "2026-12-28T10:00:00-05:00"
+updated: "2026-12-30"
+series: "Thinking About Time"
+excerpt: "One concise sentence shown in previews and feeds."
 topics: [rust, time]
+draft: false
 ---
-
-Post body in markdown. Fenced code blocks with a language
-(three backticks followed by rust) are syntax-highlighted at build time.
 ```
 
-The URL is `/blog/<filename>`, or `/blog/<slug>` if a `slug` field is set.
-Quote the date so its timezone offset is kept.
-
-## Writing an Essay
-
-Essays are the longer, more finished pieces. Add a markdown file to
-`content/essays/` with the same front matter as a post. It is listed at `/essays`,
-served at `/essays/<filename>` (or `/essays/<slug>`), and does not appear in the
-homepage blog list. Its topics, if any, show it on the matching topic pages
-alongside posts.
-
-## Topics
-
-Topics are listed in `data/topics.ts` (one line each) and shown on the homepage
-in that order. Each topic has a page at `/topics/<topic>`. A post can use a tag
-that isn't in the config; it still gets a topic page, labelled from the tag.
+Supported Markdown extensions:
+- Fenced code blocks with language labels (highlighted at build time with copy button)
+- Footnotes and citations using `[^1]` and `[^1]: Citation text`
+- Automatic `h2`/`h3` deep-link anchors and a Table of Contents for pieces with 3+ headings
 
 ## Build
 
 ```bash
 npm run build   # static export to ./out
 ```
-
-## License
-
-MIT
