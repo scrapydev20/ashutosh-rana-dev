@@ -1,13 +1,20 @@
 import Link from 'next/link'
 import { topicLabel } from '@/data/topics'
 
-/** Row of topic filter pills. `current` is the topic being viewed; with no
- *  `current`, the leading "All" pill is marked active. */
-export default function TopicLinks({ topics, current }: { topics: string[]; current?: string }) {
+/** Row of topic filter pills. Set `allActive` explicitly when viewing the unified homepage. */
+export default function TopicLinks({
+  topics,
+  current,
+  allActive = false,
+}: {
+  topics: string[]
+  current?: string
+  allActive?: boolean
+}) {
   return (
     <ul className="flex flex-wrap items-center gap-2">
       <li>
-        <Link href="/" className="filter-pill" aria-current={current ? undefined : 'page'}>
+        <Link href="/" className="filter-pill" aria-current={allActive && !current ? 'page' : undefined}>
           All
         </Link>
       </li>

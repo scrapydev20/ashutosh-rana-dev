@@ -2,35 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Two palettes: daylight on :root, Midnight Editorial on html.dark.
-   Values are RGB channels so Tailwind classes can add alpha, e.g. bg-link/10.
-   Text colors pass WCAG AA (4.5:1) on bg and surface in both. */
+/* Calm editorial palettes: crisp paper daylight on :root, charcoal ink on html.dark.
+   Values are RGB channels so Tailwind classes support alpha, e.g. bg-link/10.
+   Every text/accent token exceeds WCAG AA (4.5:1) against both bg and surface. */
 @layer base {
   :root {
     color-scheme: light;
-    --bg: 248 249 251;        /* #F8F9FB */
-    --surface: 238 241 246;   /* #EEF1F6 */
-    --border: 226 232 240;    /* #E2E8F0 */
-    --fg: 15 23 42;           /* #0F172A */
-    --muted: 71 85 105;       /* #475569 */
-    --accent: 225 29 72;      /* #E11D48 crimson */
-    --link: 15 118 110;       /* #0F766E teal */
-    --amber: 180 83 9;        /* #B45309 */
-    --code-bg: 238 241 246;
-    --code-fg: 15 23 42;
+    --bg: 252 252 251;        /* #FCFCFB */
+    --surface: 244 244 241;   /* #F4F4F1 */
+    --border: 226 226 221;    /* #E2E2DD */
+    --fg: 20 23 26;           /* #14171A */
+    --muted: 87 96 106;       /* #57606A */
+    --accent: 154 52 18;      /* #9A3412 muted rust */
+    --link: 13 107 104;       /* #0D6B68 deep teal */
+    --amber: 146 64 14;       /* #92400E syntax amber */
+    --code-bg: 244 244 241;
+    --code-fg: 20 23 26;
   }
 
   html.dark {
     color-scheme: dark;
-    --bg: 9 12 18;            /* #090C12 deep space */
-    --surface: 17 23 34;      /* #111722 pine shadow */
-    --border: 30 41 59;       /* #1E293B horizon mist */
-    --fg: 230 237 243;        /* #E6EDF3 starlight */
-    --muted: 139 148 158;     /* #8B949E distant dust */
-    --accent: 244 63 94;      /* #F43F5E trail crimson */
-    --link: 45 212 191;       /* #2DD4BF nebula teal */
-    --amber: 245 158 11;      /* #F59E0B horizon amber */
-    --code-bg: 17 23 34;
+    --bg: 13 17 23;           /* #0D1117 charcoal ink */
+    --surface: 22 27 34;      /* #161B22 elevated panel */
+    --border: 41 48 58;       /* #29303A subtle rule */
+    --fg: 230 237 243;        /* #E6EDF3 crisp text */
+    --muted: 145 152 161;     /* #9198A1 secondary text */
+    --accent: 240 136 62;     /* #F0883E copper rust */
+    --link: 79 209 197;       /* #4FD1C5 calm teal */
+    --amber: 227 179 65;      /* #E3B341 syntax amber */
+    --code-bg: 22 27 34;
     --code-fg: 230 237 243;
   }
 
@@ -45,10 +45,17 @@
     }
   }
 
+  /* Prevent simultaneous transition flashes across the page when flipping themes. */
+  html[data-theme-switching] *,
+  html[data-theme-switching] *::before,
+  html[data-theme-switching] *::after {
+    transition: none !important;
+  }
+
   body {
     @apply bg-bg font-sans text-fg antialiased;
     font-size: 17px;
-    line-height: 1.75;
+    line-height: 1.72;
     overflow-x: clip;
   }
 
@@ -77,68 +84,19 @@
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.28);
+    background: rgb(var(--link) / 0.22);
     color: rgb(var(--fg));
   }
 }
 
 @layer components {
-  /* Fixed 2px light trail across the top of every page. */
-  .signature-bar {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 2px;
-    z-index: 50;
-    background: linear-gradient(90deg, rgb(var(--link)) 0%, rgb(var(--accent)) 100%);
-    box-shadow: 0 0 12px rgb(var(--link) / 0.35);
-  }
-
-  /* Horizon banner: canvas plus a mask that melts it into the background. */
-  .horizon-banner {
-    position: relative;
-    height: 200px;
-    overflow: hidden;
-  }
-  .horizon-banner canvas {
-    display: block;
-    width: 100%;
-    height: 200px;
-  }
-  .horizon-banner::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      rgb(var(--bg) / 0.08) 0%,
-      rgb(var(--bg) / 0.25) 45%,
-      rgb(var(--bg) / 0.82) 78%,
-      rgb(var(--bg)) 100%
-    );
-  }
-
-  /* Crimson glow dot after the site name. */
-  .brand-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-left: 8px;
-    border-radius: 9999px;
-    vertical-align: middle;
-    background-color: rgb(var(--accent));
-    box-shadow: 0 0 8px rgb(var(--accent) / 0.75), 0 0 16px rgb(var(--accent) / 0.35);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .brand-link:hover .brand-dot {
-    transform: scale(1.25);
-    box-shadow: 0 0 10px rgb(var(--accent) / 0.95), 0 0 20px rgb(var(--accent) / 0.5);
-  }
-
   .nav-link {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: rgb(var(--muted));
-    transition: color 0.2s ease;
+    transition: color 0.16s ease;
   }
   .nav-link:hover,
   .nav-link[aria-current='page'] {
@@ -149,96 +107,161 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -4px;
-    height: 1px;
-    opacity: 0.85;
-    background: linear-gradient(90deg, rgb(var(--link)), rgb(var(--accent)));
+    bottom: 8px;
+    height: 1.5px;
+    background-color: rgb(var(--fg));
   }
 
-  /* Topic filter pills. */
+  /* Topic filter pills: accessible mobile tap targets, restrained active state. */
   .filter-pill {
-    @apply inline-block rounded-full border border-border font-mono text-muted;
+    @apply inline-flex items-center rounded-md border border-border font-mono text-muted;
+    min-height: 36px;
     font-size: 0.78rem;
-    line-height: 1.5;
-    padding: 0.3rem 0.8rem;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    line-height: 1.4;
+    padding: 0.35rem 0.75rem;
+    transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
   }
   .filter-pill:hover {
     color: rgb(var(--fg));
-    border-color: rgb(var(--muted) / 0.5);
+    border-color: rgb(var(--muted) / 0.55);
   }
   .filter-pill[aria-current='page'] {
-    color: rgb(var(--link));
-    border-color: rgb(var(--link));
-    background-color: rgb(var(--link) / 0.1);
+    color: rgb(var(--fg));
+    border-color: rgb(var(--fg) / 0.5);
+    background-color: rgb(var(--surface));
+    font-weight: 500;
   }
 
-  /* Post and project rows: crimson edge slides in on hover. */
+  /* Editorial list rows: zero layout shift on hover. */
   .row {
     border-bottom: 1px solid rgb(var(--border));
-    border-left: 2px solid transparent;
-    transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-left-color 0.22s ease;
   }
   .row:first-child {
     border-top: 1px solid rgb(var(--border));
   }
-  .row:hover,
-  .row:focus-within {
-    border-left-color: rgb(var(--accent));
-    padding-left: 14px;
-  }
   .row-title {
     color: rgb(var(--fg));
-    transition: color 0.2s ease;
+    transition: color 0.16s ease;
   }
   .row:hover .row-title,
   .row:focus-within .row-title {
     color: rgb(var(--link));
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .row,
-    .brand-dot {
-      transition: none;
-    }
-  }
-
-  /* Code block with a header strip (rendered by lib/posts.ts). */
+  /* Code block with header strip, copy button, and horizontal scroll. */
   .code-card {
-    background-color: rgb(var(--surface));
+    background-color: rgb(var(--code-bg));
     border: 1px solid rgb(var(--border));
-    border-radius: 10px;
+    border-radius: 8px;
     overflow: hidden;
-    margin: 1.75rem 0;
+    margin: 1.65rem 0;
+  }
+  .code-header {
+    @apply flex items-center justify-between gap-3 font-mono text-muted;
+    padding: 0.45rem 0.9rem;
+    border-bottom: 1px solid rgb(var(--border));
+    font-size: 0.74rem;
+    min-height: 36px;
+  }
+  .code-copy-btn {
+    @apply inline-flex items-center rounded border border-transparent px-2 py-0.5 font-mono text-muted;
+    font-size: 0.72rem;
+    min-height: 28px;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .code-copy-btn:hover {
+    color: rgb(var(--fg));
+    border-color: rgb(var(--border));
+    background-color: rgb(var(--bg));
+  }
+  .code-copy-btn[data-copied='true'] {
+    color: rgb(var(--link));
+    border-color: rgb(var(--link) / 0.45);
   }
   .code-card pre {
     margin: 0;
-    padding: 1.15rem 1.25rem;
-    font-size: 0.84rem;
+    padding: 1.05rem 1.2rem;
+    font-size: 0.85rem;
     line-height: 1.65;
     color: rgb(var(--code-fg));
-  }
-  .code-header {
-    @apply font-mono text-muted;
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid rgb(var(--border));
-    font-size: 0.75rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .view-fade {
-    animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Heading deep-link anchors rendered inside prose articles. */
+  .prose .heading-anchor {
+    margin-left: 0.45rem;
+    color: rgb(var(--muted) / 0.55);
+    text-decoration: none;
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .view-fade {
-      animation: none;
+  .prose h2:hover .heading-anchor,
+  .prose h3:hover .heading-anchor,
+  .prose h4:hover .heading-anchor,
+  .prose .heading-anchor:focus-visible {
+    opacity: 1;
+    color: rgb(var(--link));
+  }
+  @media (hover: none) {
+    .prose .heading-anchor {
+      opacity: 0.75;
     }
+  }
+
+  /* Footnotes and citations section rendered from Markdown [^1] syntax. */
+  .prose .footnotes {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(var(--border));
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgb(var(--muted));
+  }
+  .prose .footnotes h2 {
+    font-size: 0.82rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgb(var(--muted));
+    margin-top: 0;
+    margin-bottom: 0.85rem;
+  }
+  .prose .footnotes ol {
+    padding-left: 1.25rem;
+    margin: 0;
+  }
+  .prose .footnotes li {
+    margin-bottom: 0.55rem;
+  }
+  .prose .footnotes li p {
+    margin-bottom: 0.25rem;
+  }
+  .prose sup a[id^='fnref-'],
+  .prose a[data-footnote-ref] {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75em;
+    text-decoration: none;
+    padding: 0 0.15rem;
+  }
+  .prose a[data-footnote-backref] {
+    text-decoration: none;
+    margin-left: 0.3rem;
+  }
+
+  /* Responsive tables inside prose. */
+  .prose .table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
   }
 
   .skip-link {
     @apply sr-only;
   }
   .skip-link:focus {
-    @apply not-sr-only fixed left-4 top-4 z-50 rounded bg-surface px-3 py-2 text-fg;
+    @apply not-sr-only fixed left-4 top-4 z-50 rounded border border-border bg-surface px-3 py-2 text-sm text-fg;
   }
 
   /* ---- SCRATEE landing page (app/scratee) ---- */
@@ -270,17 +293,6 @@
   }
   50% {
     opacity: 0.4;
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -321,4 +333,58 @@
 }
 .hljs-strong {
   font-weight: 600;
+}
+
+/* Clean print / PDF reader ergonomics for long-form essays. */
+@media print {
+  :root,
+  html.dark {
+    --bg: 255 255 255;
+    --surface: 248 248 248;
+    --border: 212 212 212;
+    --fg: 17 17 17;
+    --muted: 82 82 82;
+    --link: 17 17 17;
+    --accent: 17 17 17;
+    --code-bg: 248 248 248;
+    --code-fg: 17 17 17;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  .no-print,
+  .skip-link,
+  .code-copy-btn,
+  .heading-anchor {
+    display: none !important;
+  }
+
+  article {
+    max-width: 100% !important;
+  }
+
+  pre,
+  blockquote,
+  .code-card,
+  figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .code-card pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.82em;
+    color: #525252;
+    word-break: break-all;
+  }
 }

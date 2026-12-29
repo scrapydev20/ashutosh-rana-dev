@@ -1,11 +1,11 @@
-// Topics shown in the homepage topic row, in this order.
-// Add a topic with one line here. A post can also use a tag that isn't
-// listed: it still gets a /topics/<tag> page, labelled from the tag.
+// Core topics shown in the topic filter row, in this order.
+// A post or essay can also use a tag outside this list and still receive
+// a /topics/<tag> archive page.
 export const TOPICS: Record<string, string> = {
-  time: 'Time',
   rust: 'Rust',
-  // blockchain: 'Blockchain',
-  // ai: 'AI',
+  time: 'Time',
+  blockchain: 'Blockchain',
+  ai: 'AI',
 }
 
 /** "Machine Learning" -> "machine-learning" */
