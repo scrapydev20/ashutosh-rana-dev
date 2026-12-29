@@ -148,115 +148,6 @@
     color: rgb(var(--link));
   }
 
-  /* Code block with header strip, copy button, and horizontal scroll. */
-  .code-card {
-    background-color: rgb(var(--code-bg));
-    border: 1px solid rgb(var(--border));
-    border-radius: 8px;
-    overflow: hidden;
-    margin: 1.65rem 0;
-  }
-  .code-header {
-    @apply flex items-center justify-between gap-3 font-mono text-muted;
-    padding: 0.45rem 0.9rem;
-    border-bottom: 1px solid rgb(var(--border));
-    font-size: 0.74rem;
-    min-height: 36px;
-  }
-  .code-copy-btn {
-    @apply inline-flex items-center rounded border border-transparent px-2 py-0.5 font-mono text-muted;
-    font-size: 0.72rem;
-    min-height: 28px;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-  }
-  .code-copy-btn:hover {
-    color: rgb(var(--fg));
-    border-color: rgb(var(--border));
-    background-color: rgb(var(--bg));
-  }
-  .code-copy-btn[data-copied='true'] {
-    color: rgb(var(--link));
-    border-color: rgb(var(--link) / 0.45);
-  }
-  .code-card pre {
-    margin: 0;
-    padding: 1.05rem 1.2rem;
-    font-size: 0.85rem;
-    line-height: 1.65;
-    color: rgb(var(--code-fg));
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Heading deep-link anchors rendered inside prose articles. */
-  .prose .heading-anchor {
-    margin-left: 0.45rem;
-    color: rgb(var(--muted) / 0.55);
-    text-decoration: none;
-    font-weight: 400;
-    opacity: 0;
-    transition: opacity 0.15s ease, color 0.15s ease;
-  }
-  .prose h2:hover .heading-anchor,
-  .prose h3:hover .heading-anchor,
-  .prose h4:hover .heading-anchor,
-  .prose .heading-anchor:focus-visible {
-    opacity: 1;
-    color: rgb(var(--link));
-  }
-  @media (hover: none) {
-    .prose .heading-anchor {
-      opacity: 0.75;
-    }
-  }
-
-  /* Footnotes and citations section rendered from Markdown [^1] syntax. */
-  .prose .footnotes {
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgb(var(--border));
-    font-size: 0.9rem;
-    line-height: 1.65;
-    color: rgb(var(--muted));
-  }
-  .prose .footnotes h2 {
-    font-size: 0.82rem;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: rgb(var(--muted));
-    margin-top: 0;
-    margin-bottom: 0.85rem;
-  }
-  .prose .footnotes ol {
-    padding-left: 1.25rem;
-    margin: 0;
-  }
-  .prose .footnotes li {
-    margin-bottom: 0.55rem;
-  }
-  .prose .footnotes li p {
-    margin-bottom: 0.25rem;
-  }
-  .prose sup a[id^='fnref-'],
-  .prose a[data-footnote-ref] {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.75em;
-    text-decoration: none;
-    padding: 0 0.15rem;
-  }
-  .prose a[data-footnote-backref] {
-    text-decoration: none;
-    margin-left: 0.3rem;
-  }
-
-  /* Responsive tables inside prose. */
-  .prose .table-wrap {
-    overflow-x: auto;
-    margin: 1.5rem 0;
-  }
-
   .skip-link {
     @apply sr-only;
   }
@@ -284,6 +175,142 @@
     height: 1px;
     overflow: hidden;
   }
+}
+
+/* Markdown-rendered editorial blocks (unlayered so Tailwind never purges HTML emitted by lib/posts.ts). */
+.code-card {
+  background-color: rgb(var(--code-bg));
+  border: 1px solid rgb(var(--border));
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1.65rem 0;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: rgb(var(--muted));
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid rgb(var(--border));
+  font-size: 0.74rem;
+  min-height: 36px;
+}
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 5px;
+  border: 1px solid rgb(var(--border));
+  background-color: transparent;
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: rgb(var(--muted));
+  font-size: 0.72rem;
+  min-height: 28px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.code-copy-btn:hover {
+  color: rgb(var(--fg));
+  border-color: rgb(var(--muted) / 0.55);
+  background-color: rgb(var(--bg));
+}
+.code-copy-btn[data-copied='true'] {
+  color: rgb(var(--link));
+  border-color: rgb(var(--link) / 0.5);
+}
+.code-card pre {
+  margin: 0;
+  padding: 1.05rem 1.2rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgb(var(--code-fg));
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose .heading-anchor {
+  margin-left: 0.45rem;
+  color: rgb(var(--muted) / 0.55);
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 1;
+  color: rgb(var(--link));
+}
+@media (hover: none) {
+  .prose .heading-anchor {
+    opacity: 0.75;
+  }
+}
+
+.prose .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(var(--border));
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgb(var(--muted));
+}
+.prose .footnotes h2 {
+  font-size: 0.78rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(var(--muted));
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+}
+.prose .footnotes ol {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+.prose .footnotes li {
+  margin-bottom: 0.55rem;
+}
+.prose .footnotes li p {
+  margin-bottom: 0.25rem;
+}
+.prose sup a[id^='fnref-'],
+.prose a[data-footnote-ref] {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75em;
+  text-decoration: none;
+  padding: 0 0.15rem;
+}
+.prose a[data-footnote-backref] {
+  text-decoration: none;
+  margin-left: 0.3rem;
+}
+
+.prose .essay-figure {
+  margin: 1.85rem 0;
+}
+.prose .essay-figure img {
+  display: block;
+  margin: 0;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--border));
+}
+.prose .essay-figure figcaption {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: rgb(var(--muted));
+}
+
+.prose .table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
 }
 
 @keyframes scrateePulse {

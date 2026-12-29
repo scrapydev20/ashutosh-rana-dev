@@ -223,6 +223,18 @@ function renderMarkdown(markdown: string): { html: string; headings: HeadingItem
           .join('')
         return `<div class="table-wrap"><table><thead>${header}</thead><tbody>${rows}</tbody></table></div>\n`
       },
+      paragraph({ tokens }) {
+        if (tokens.length === 1 && tokens[0].type === 'image') {
+          const img = tokens[0]
+          const src = escapeHtml(img.href)
+          const alt = escapeHtml(img.text || '')
+          const caption = img.title
+            ? `<figcaption>${escapeHtml(img.title)}</figcaption>`
+            : ''
+          return `<figure class="essay-figure"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" />${caption}</figure>\n`
+        }
+        return `<p>${this.parser.parseInline(tokens)}</p>\n`
+      },
       image({ href, title, text }) {
         const t = title ? ` title="${escapeHtml(title)}"` : ''
         return `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"${t} loading="lazy" decoding="async">`
