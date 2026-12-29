@@ -19,7 +19,7 @@ function ProjectRow({ project }: { project: Project }) {
   return (
     <li className="row py-5">
       <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="row-title text-[1.06rem] font-semibold">
+        <h2 className="row-title text-[1.06rem] font-semibold">
           {project.href ? (
             <ExternalLink href={project.href} className="hover:underline hover:underline-offset-4">
               {project.name}
@@ -27,7 +27,7 @@ function ProjectRow({ project }: { project: Project }) {
           ) : (
             project.name
           )}
-        </h3>
+        </h2>
         {project.status && (
           <span className="shrink-0 font-mono text-[0.76rem] text-muted">{project.status}</span>
         )}
@@ -66,37 +66,18 @@ function ProjectRow({ project }: { project: Project }) {
 }
 
 export default function Projects() {
-  const flagship = projects.filter((p) => p.category === 'flagship')
-  const archive = projects.filter((p) => p.category === 'archive')
-
   return (
     <>
       <h1 className="mb-3 text-[1.5rem] font-semibold tracking-tight">Projects</h1>
-      <p className="mb-10 max-w-[64ch] text-[1rem] leading-[1.72] text-muted">{projectsIntro}</p>
+      <p className="mb-9 max-w-[64ch] text-[1rem] leading-[1.72] text-muted">{projectsIntro}</p>
 
-      <section aria-labelledby="flagship-heading">
-        <h2 id="flagship-heading" className="mb-3 font-mono text-[0.76rem] uppercase tracking-wider text-muted">
-          Open-Source Tooling
-        </h2>
+      <section aria-label="Active projects">
         <ul className="flex flex-col">
-          {flagship.map((project) => (
+          {projects.map((project) => (
             <ProjectRow key={project.id} project={project} />
           ))}
         </ul>
       </section>
-
-      {archive.length > 0 && (
-        <section aria-labelledby="archive-heading" className="mt-12">
-          <h2 id="archive-heading" className="mb-3 font-mono text-[0.76rem] uppercase tracking-wider text-muted">
-            Curriculum & Reference Archive
-          </h2>
-          <ul className="flex flex-col">
-            {archive.map((project) => (
-              <ProjectRow key={project.id} project={project} />
-            ))}
-          </ul>
-        </section>
-      )}
     </>
   )
 }
