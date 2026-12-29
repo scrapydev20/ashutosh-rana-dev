@@ -1,6 +1,6 @@
 # Ashutosh Rana
 
-A reading-first technical writing hub and project archive built with Next.js, TypeScript, and Tailwind CSS.
+A reading-first technical writing hub and projects site built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Design & Architecture
 

@@ -17,7 +17,7 @@ export function GET() {
     `- [Writing Index](${SITE_URL}/): Unified index of essays and research notes`,
     `- [Essays](${SITE_URL}/essays): Long-form essays`,
     `- [Research Notes](${SITE_URL}/blog): Technical research notes`,
-    `- [Projects](${SITE_URL}/projects): Open-source Rust tooling and curriculum archive`,
+    `- [Projects](${SITE_URL}/projects): Active engineering projects including SCRATEE and ScrapyBytes`,
     `- [About](${SITE_URL}/about): Engineering background and core areas`,
     `- [RSS Feed](${SITE_URL}/rss.xml): RSS 2.0 feed of all published writing`,
     '',
