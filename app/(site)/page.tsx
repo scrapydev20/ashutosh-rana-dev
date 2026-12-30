@@ -5,7 +5,8 @@ import PostList from '@/components/PostList'
 import TopicLinks from '@/components/TopicLinks'
 import { projects } from '@/data/projects'
 import { profile, SITE_URL } from '@/data/siteData'
-import { getAllTopics, getAllWriting } from '@/lib/posts'
+import { CORE_TOPICS } from '@/data/topics'
+import { getAllWriting } from '@/lib/posts'
 
 export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
@@ -13,7 +14,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const writing = getAllWriting()
-  const topics = getAllTopics()
 
   return (
     <>
@@ -22,7 +22,7 @@ export default function Home() {
       <p className="mb-9 max-w-[64ch] text-[1.02rem] leading-[1.75] text-muted">{profile.tagline}</p>
 
       <nav aria-label="Filter by topic" className="mb-7">
-        <TopicLinks topics={topics} allActive />
+        <TopicLinks topics={CORE_TOPICS} allActive />
       </nav>
 
       <section aria-labelledby="writing-heading">

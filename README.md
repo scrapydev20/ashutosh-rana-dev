@@ -45,7 +45,7 @@ content/
 data/
   siteData.ts             Canonical URL, bio, and social profiles
   projects.ts             SCRATEE and ScrapyBytes metadata
-  topics.ts               Core topic ordering (Rust, Time, Blockchain, AI)
+  topics.ts               Core topic ordering (Rust, Time, Systems)
 lib/
   posts.ts                Markdown rendering, footnotes, anchors, TOC, syntax highlighting
   utils.ts                Date formatting helpers
@@ -60,7 +60,7 @@ Add a Markdown file to `content/essays/` or `content/posts/`:
 title: "Clock Drift in Distributed Consensus"
 date: "2026-12-28T10:00:00-05:00"
 updated: "2026-12-30"
-series: "Thinking About Time"
+series: "Computational Time Lab"
 excerpt: "One concise sentence shown in previews and feeds."
 topics: [rust, time]
 draft: false

@@ -1,6 +1,12 @@
 import type { Metadata } from 'next'
 import ExternalLink from '@/components/ExternalLink'
-import { projects, projectsIntro, type Project } from '@/data/projects'
+import {
+  currentlyBuildingProjects,
+  earlierProjects,
+  projectsIntro,
+  shippedProjects,
+  type Project,
+} from '@/data/projects'
 import { profile, SITE_URL } from '@/data/siteData'
 
 export const metadata: Metadata = {
@@ -19,7 +25,7 @@ function ProjectRow({ project }: { project: Project }) {
   return (
     <li className="row py-5">
       <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="row-title text-[1.06rem] font-semibold">
+        <h3 className="row-title text-[1.06rem] font-semibold">
           {project.href ? (
             <ExternalLink href={project.href} className="hover:underline hover:underline-offset-4">
               {project.name}
@@ -27,7 +33,7 @@ function ProjectRow({ project }: { project: Project }) {
           ) : (
             project.name
           )}
-        </h2>
+        </h3>
         {project.status && (
           <span className="shrink-0 font-mono text-[0.76rem] text-muted">{project.status}</span>
         )}
@@ -65,19 +71,57 @@ function ProjectRow({ project }: { project: Project }) {
   )
 }
 
+function ProjectGroup({
+  id,
+  heading,
+  items,
+  spaced = false,
+}: {
+  id: string
+  heading: string
+  items: Project[]
+  spaced?: boolean
+}) {
+  if (items.length === 0) return null
+
+  return (
+    <section
+      aria-labelledby={id}
+      className={spaced ? 'mt-12 border-t border-border pt-8' : undefined}
+    >
+      <h2 id={id} className="mb-2 font-mono text-[0.76rem] uppercase tracking-wider text-muted">
+        {heading}
+      </h2>
+      <ul className="flex flex-col">
+        {items.map((project) => (
+          <ProjectRow key={project.id} project={project} />
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export default function Projects() {
+  const groups = [
+    { id: 'currently-building-heading', heading: 'Currently Building', items: currentlyBuildingProjects },
+    { id: 'shipped-heading', heading: 'Shipped', items: shippedProjects },
+    { id: 'earlier-projects-heading', heading: 'Earlier Projects', items: earlierProjects },
+  ].filter((group) => group.items.length > 0)
+
   return (
     <>
       <h1 className="mb-3 text-[1.5rem] font-semibold tracking-tight">Projects</h1>
       <p className="mb-9 max-w-[64ch] text-[1rem] leading-[1.72] text-muted">{projectsIntro}</p>
 
-      <section aria-label="Active projects">
-        <ul className="flex flex-col">
-          {projects.map((project) => (
-            <ProjectRow key={project.id} project={project} />
-          ))}
-        </ul>
-      </section>
+      {groups.map((group, idx) => (
+        <ProjectGroup
+          key={group.id}
+          id={group.id}
+          heading={group.heading}
+          items={group.items}
+          spaced={idx > 0}
+        />
+      ))}
     </>
   )
 }
