@@ -36,9 +36,8 @@ export default function About() {
         <ul className="space-y-2 text-[0.98rem] text-fg/90">
           <li>Production backend systems in Go, TypeScript, and Node.js</li>
           <li>Systems programming and deterministic tooling in Rust</li>
-          <li>Time, clocks, and ordering in distributed systems</li>
-          <li>Blockchain and protocol internals</li>
-          <li>Deterministic AI workflows and developer tooling</li>
+          <li>Computational time: physical vs. monotonic clocks, drift, skew, Lamport/HLC, and event ordering</li>
+          <li>Distributed systems, storage engines, and consensus internals</li>
         </ul>
       </section>
 

@@ -4,15 +4,14 @@ export const profile = {
   fullName: 'Ashutosh Rana',
   role: 'Software Engineer',
   description:
-    'Systems engineering essays, research notes, and open-source Rust tooling by Ashutosh Rana. Covering Rust, time and clocks in distributed systems, protocol internals, and AI workflows.',
+    'Engineering notes on Rust, computational time, and distributed systems by Ashutosh Rana, alongside open-source Rust tooling.',
   /** Concise positioning statement at the top of the homepage. */
-  tagline:
-    'Software engineer with 4+ years building enterprise systems in Go, TypeScript, and Node.js. Writing on Rust, time and clocks in distributed systems, protocol internals, and AI workflows.',
+  tagline: 'Engineering notes on Rust, computational time, and distributed systems.',
   /** About page bio, one paragraph per entry. */
   intro: [
     'I am Ashutosh Rana, a software engineer with over four years of experience building and maintaining production enterprise systems in Go, TypeScript, and Node.js.',
-    'My work and writing focus on systems programming in Rust, time and clocks in distributed systems, blockchain protocol internals, and deterministic AI workflows.',
-    'This site collects my long-form essays, technical research notes, and open-source projects.',
+    'My work and writing focus on systems programming in Rust, computational time (physical vs. monotonic clocks, drift, skew, Lamport/HLC, and event ordering), and distributed systems.',
+    'This site collects my daily time lab reports, technical notes, long-form essays, and open-source Rust projects.',
   ],
 } as const
 
